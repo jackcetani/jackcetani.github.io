@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Portfolio</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #000;
+      color: #fff;
+      overflow-x: hidden;
+    }
+    .home-page { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 20px; position: relative; }
+    .intro-text { text-align: center; margin-bottom: 60px; max-width: 800px; z-index: 1; }
+    .intro-text h1 { font-size: 3em; margin-bottom: 20px; font-weight: 300; letter-spacing: 2px; }
+    .intro-text p { font-size: 1.2em; line-height: 1.6; color: #ccc; }
+    .buttons-container { position: relative; width: 600px; height: 600px; }
+    .central-button { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 180px; height: 180px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s ease; text-decoration: none; color: white; box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4); z-index: 10; }
+    .central-button:hover { transform: translate(-50%, -50%) scale(1.05); box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6); }
+    .central-button .button-image { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-size: cover; background-position: center; border-radius: 20px; background-image: url('images/monkey_test.jpeg'); transition: filter 0.3s ease; }
+    .central-button:hover .button-image { filter: blur(8px); }
+    .central-button .button-content { position: relative; z-index: 2; opacity: 0; transition: opacity 0.3s ease; }
+    .central-button:hover .button-content { opacity: 1; }
+    .draggable-button { position: absolute; width: 140px; height: 140px; border-radius: 15px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: grab; text-decoration: none; color: white; user-select: none; overflow: hidden; }
+    .draggable-button .button-image { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-size: cover; background-position: center; background-color: #333; transition: filter 0.3s ease; }
+    .draggable-button:hover .button-image { filter: blur(8px); }
+    .draggable-button .button-content { position: relative; z-index: 2; text-align: center; opacity: 0; transition: opacity 0.3s ease; padding: 10px; }
+    .draggable-button:hover .button-content { opacity: 1; }
+    .code-hint { position: fixed; bottom: 20px; right: 20px; background-color: rgba(102,126,234,0.2); color: #667eea; padding: 10px 15px; border-radius: 8px; font-family: monospace; font-size: 1.1em; border: 1px solid #667eea; z-index: 50; }
+    .easter-egg-button { position: fixed; background: linear-gradient(135deg,#667eea 0%,#764ba2 100%); color: white; padding: 12px 20px; border-radius: 8px; text-decoration: none; font-weight: 500; transition: all 0.3s ease; z-index: 50; box-shadow: 0 5px 15px rgba(102,126,234,0.4); display: none; }
+    .easter-egg-button.unlocked { display: block; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.05);} }
+    .sidebar { position: fixed; left: -200px; top: 0; width: 200px; height: 100vh; background-color: #111; padding: 20px; transition: left 0.3s ease; z-index: 100; }
+    .sidebar.open { left: 0; }
+    .sidebar-toggle { position: fixed; left: 10px; top: 50%; transform: translateY(-50%); background-color: #667eea; color: white; border: none; padding: 15px 10px; border-radius: 0 8px 8px 0; cursor: pointer; z-index: 99; }
+    .sidebar-toggle.shifted { left: 210px; }
+    .content-page { display: none; min-height: 100vh; padding: 40px 20px; }
+    .content-page.active { display: block; }
+    .content-page.sidebar-open { padding-left: 220px; }
+    .back-home { display:inline-block;margin-top:20px;padding:10px 16px;background:#667eea;color:white;border-radius:8px;text-decoration:none; }
+    .pdf-container { width:90%; max-width:900px; height:80vh; margin:20px auto; background:#111; border-radius:10px; overflow:hidden; border:1px solid #222; }
+    .page-inner { max-width:1000px;margin:0 auto; }
+    img.responsive { max-width:90%; height:auto; display:block; margin:20px auto; border-radius:8px; }
+  </style>
+</head>
+<body>
+  <div id="home" class="home-page">
+    <div class="intro-text">
+      <h1>Welcome to My Portfolio</h1>
+      <p>Most portfolios stress professionalism and clarity. This one, however, just tries to be honest. Here, you'll find work that looks at digital media culture through a slightly cracked lens. From a fake social media platform that says more about real ones than we liked to admit to a birthday invitation that's more rhetorically sophisticated than it has any right to be, everything here is designed with a purpose. </p>
+      <p>** Be sure to explore thoroughly to 'unlock' all the site has to offer (wink wink) **</p>
+    </div>
+    <div class="buttons-container" id="buttonContainer">
+      <a href="#" class="central-button" onclick="showPage('reflection');return false;">
+        <div class="button-image"></div>
+        <div class="button-content"><h2>Reflective Essay</h2><p>7–8 page essay</p></div>
+      </a>
+      <div class="draggable-button" id="project1-btn" data-page="project1">
+        <div class="button-image" style="background-image:url('images/life_invader.png');"></div>
+        <div class="button-content"><h3>Project 1</h3><p>Digital Rhetorical Analysis: LifeInvader</p></div>
+      </div>
+      <div class="draggable-button" id="project2-btn" data-page="project2">
+        <div class="button-image" style="background-image:url('images/me_bendan.png');"></div>
+        <div class="button-content"><h3>Project 2</h3><p>Visual Argument: Birthday Invitation</p></div>
+      </div>
+      <div class="draggable-button" id="about-btn" data-page="about">
+        <div class="button-image" style="background-image:url('images/me1.jpg');"></div>
+        <div class="button-content"><h3>About Me</h3></div>
+      </div>
+    </div>
+    <div class="code-hint" id="codeHintHome">1: ↑</div>
+    <a href="#" class="easter-egg-button" id="easterEgg1Btn" onclick="showPage('socialmediascroll');return false;">🎮 Play Social Media Scroll</a>
+    <a href="#" class="easter-egg-button" id="easterEgg2Btn" onclick="showPage('birthdayclicker');return false;">🍪 Birthday Clicker</a>
+  </div>
+
+  <!-- Social Media Scroll page -->
+  <div id="socialmediascroll" class="content-page">
+    <button class="sidebar-toggle" onclick="toggleSidebar('socialmediascroll')">☰</button>
+    <div class="page-header"><h1>🎮 Social Media Scroll</h1></div>
+    <div class="page-content">
+      <canvas id="gameCanvas" width="400" height="600" style="border:2px solid #667eea;border-radius:10px;display:block;margin:0 auto;background:#000;"></canvas>
+      <div style="text-align:center;margin-top:20px;">
+        <p>Score: <span id="scoreDisplay" style="color:#667eea;font-weight:bold;">0</span></p>
+        <p style="color:#888;">Press SPACE to jump | Avoid obstacles!</p>
+        <button onclick="startGame()" style="margin-top:20px;padding:12px 30px;background:#667eea;color:white;border:none;border-radius:8px;">Start Game</button>
+        <p id="gameHint" style="color:#667eea;margin-top:20px;font-style:italic;"></p>
+        <br />
+        <a class="back-home" href="#" onclick="showPage('home');return false;">⬅ Back to Home</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cookie Clicker page -->
+  <div id="birthdayclicker" class="content-page">
+    <button class="sidebar-toggle" onclick="toggleSidebar('birthdayclicker')">☰</button>
+    <div class="page-header"><h1>🍪 Birthday Clicker</h1></div>
+    <div class="page-content" style="text-align:center;">
+      <div style="max-width:500px;margin:0 auto;background:#111;padding:40px;border-radius:15px;">
+        <h2 style="color:#667eea;">Convince Brendan to Celebrate!</h2>
+        <p>Convince Brendan to throw a party for your final reward!</p>
+        <div style="font-size:8em;margin:30px 0;cursor:pointer;" onclick="clickCookie()" id="cookieButton">🍪</div>
+        <p style="font-size:2em;color:#667eea;"><span id="cookieCount">0</span> cookies</p>
+        <div id="brendanMessage" style="font-size:1.2em;color:#888;">Click the cookie to start convincing Brendan!</div>
+        <div id="winMessage" style="display:none;margin-top:30px;padding:20px;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);border-radius:10px;">
+          <h2 style="color:white;">🎉 YOU WIN! 🎉</h2>
+          <p>You've found everything on the website!</p>
+          <p style="font-size:0.9em;">Check the homepage for your trophy! 🏆</p>
+        </div>
+        <a class="back-home" href="#" onclick="showPage('home');return false;">⬅ Back to Home</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project 1 page -->
+  <div id="project1" class="content-page">
+    <div class="page-inner">
+      <h1>Project 1 — Digital Rhetorical Analysis</h1>
+      <img src="images/life_invader.png" alt="Project 1 image" class="responsive" />
+      <div class="pdf-container">
+        <iframe src="pdfs/Project 1 Essay.pdf" width="100%" height="100%" style="border:0;"></iframe>
+      </div>
+      <a class="back-home" href="#" onclick="showPage('home');return false;">⬅ Back to Home</a>
+    </div>
+  </div>
+
+  <!-- Project 2 page -->
+  <div id="project2" class="content-page">
+    <div class="page-inner">
+      <h1>Project 2 — Sonic/Visual Argument</h1>
+      <img src="images/invitation.png" alt="Project 2 image" class="responsive" />
+      <div class="pdf-container">
+        <iframe src="pdfs/Project 2 Statement and Reflection.pdf" width="100%" height="100%" style="border:0;"></iframe>
+      </div>
+      <a class="back-home" href="#" onclick="showPage('home');return false;">⬅ Back to Home</a>
+    </div>
+  </div>
+
+  <!-- Reflection page -->
+  <div id="reflection" class="content-page">
+    <div class="page-inner">
+      <h1>Reflective Essay</h1>
+      <img src="images/monkey_test.jpeg" alt="Reflective essay image" class="responsive" />
+      <div class="pdf-container">
+        <iframe src="pdfs/Project 3 Essay.pdf" width="100%" height="100%" style="border:0;"></iframe>
+      </div>
+      <a class="back-home" href="#" onclick="showPage('home');return false;">⬅ Back to Home</a>
+    </div>
+  </div>
+
+  <!-- About page -->
+  <div id="about" class="content-page">
+    <div class="page-inner">
+      <h1>About Me</h1>
+      <img src="images/deer2.jpeg" alt="About image" class="responsive" />
+      <p style="color:#ccc;margin-top:20px;line-height:1.6;">
+        I'm someone who spends a little bit too much time online and decided to make that YOUR problem by analyzing it academically, thanks for coming. My work explores the intersection of humor and critique in digital spaces. In a way, I like things that seem like they're funny until you realize they kind of aren't. If media doesn't make you think AND feel something, then what's the point really? When I'm not writing about fake social media platforms or designing birthday invitations with suspicious amounts of thought behind them, I'm playing video games, working hard to graduate as a CS major, and going outside occasionally (like I said, very online). This portfolio represents my attempt to prove that digital media can be both entertaining and intellectually valuable, and that sometimes the most important messages come wrapped in satire. 
+      </p>
+      <a class="back-home" href="#" onclick="showPage('home');return false;">⬅ Back to Home</a>
+    </div>
+  </div>
+
+  <script>
+    class Button{constructor(e,i,t){this.element=e;this.index=i;this.total=t;this.angle=i/t*2*Math.PI;this.targetAngle=this.angle;this.radius=250;this.isDragging=false;this.dragStartX=0;this.dragStartY=0;this.hasMoved=false;}
+      getPosition(){return{x:Math.cos(this.angle)*this.radius,y:Math.sin(this.angle)*this.radius}}update(){if(!this.isDragging){const e=this.targetAngle-this.angle;this.angle+=.1*e}const t=this.getPosition();const n={width:600,height:600};this.element.style.left=`${t.x+n.width/2-70}px`;this.element.style.top=`${t.y+n.height/2-70}px`}}
+    const container=document.getElementById('buttonContainer');const buttons=[];let rotationSpeed=.003;
+    const draggableElements=document.querySelectorAll('.draggable-button');draggableElements.forEach((el,index)=>{const button=new Button(el,index,draggableElements.length);buttons.push(button);
+      el.addEventListener('mousedown',e=>{button.isDragging=true;button.hasMoved=false;button.dragStartX=e.clientX;button.dragStartY=e.clientY;e.preventDefault();});
+      el.addEventListener('click',e=>{if(!button.hasMoved){const page=el.getAttribute('data-page');showPage(page);}e.preventDefault();});});
+    document.addEventListener('mousemove',e=>{buttons.forEach(b=>{if(b.isDragging){const r=container.getBoundingClientRect();const cx=r.left+r.width/2;const cy=r.top+r.height/2;const mx=e.clientX-cx;const my=e.clientY-cy;b.angle=Math.atan2(my,mx);}})});
+    document.addEventListener('mouseup',()=>buttons.forEach(b=>b.isDragging=false));
+    let time=0;function animate(){time+=rotationSpeed;buttons.forEach((b,i)=>{if(!b.isDragging)b.targetAngle=time+i/buttons.length*2*Math.PI;b.update();});requestAnimationFrame(animate);}animate();
+
+    function showPage(id){
+      document.querySelectorAll('.home-page,.content-page').forEach(p=>p.style.display='none');
+      if(id==='home'){
+        document.getElementById('home').style.display='flex';
+        window.scrollTo(0,0);
+        return;
+      }
+      const p=document.getElementById(id);
+      if(!p){
+        console.warn('Requested page not found:', id);
+        alert('That page is missing or not yet added. Returning to home.');
+        document.getElementById('home').style.display='flex';
+        window.scrollTo(0,0);
+        return;
+      }
+      p.style.display='block';
+      p.classList.add('active');
+      window.scrollTo(0,0);
+    }
+    showPage('home');
+
+    function toggleSidebar(id){
+      const sb = document.getElementById(`sidebar-${id}`);
+      const pg = document.getElementById(id);
+      if(!pg) return;
+      const btn = pg.querySelector('.sidebar-toggle');
+      if(!sb){
+        if(btn) btn.classList.toggle('shifted');
+        pg.classList.toggle('sidebar-open');
+        return;
+      }
+      const o=sb.classList.toggle('open');
+      if(o){ if(btn) btn.classList.add('shifted'); pg.classList.add('sidebar-open'); } else { if(btn) btn.classList.remove('shifted'); pg.classList.remove('sidebar-open'); }
+    }
+
+    function closeAllSidebars(){document.querySelectorAll('.sidebar').forEach(sb=>sb.classList.remove('open'));document.querySelectorAll('.sidebar-toggle').forEach(b=>b.classList.remove('shifted'));document.querySelectorAll('.content-page').forEach(p=>p.classList.remove('sidebar-open'));}
+
+    const oldShowPage=showPage;showPage=function(id){closeAllSidebars();oldShowPage(id);};
+
+    // === Easter Egg 1 ===
+    const secretSequence=['ArrowUp','x','a','b','ArrowRight'];let currentIndex=0;let egg1Unlocked=false;
+    document.addEventListener('keydown',e=>{if(e.key===secretSequence[currentIndex]){currentIndex++;if(currentIndex===secretSequence.length&&!egg1Unlocked){egg1Unlocked=true;currentIndex=0;
+      document.querySelectorAll('.code-hint').forEach(el=>el.remove());
+      const egg1=document.getElementById('easterEgg1Btn');egg1.classList.add('unlocked');egg1.style.right='20px';egg1.style.bottom='20px';egg1.style.left='auto';
+      showPage('socialmediascroll');}}else currentIndex=0;});
+
+    // === Easter Egg 2 ===
+    let dragRotations={project1:0,project2:0,about:0},lastAngles={},totalRot={project1:0,project2:0,about:0},egg2Unlocked=false;
+    document.addEventListener('mousemove',e=>{buttons.forEach(button=>{if(button.isDragging){const rect=container.getBoundingClientRect();const cx=rect.left+rect.width/2;const cy=rect.top+rect.height/2;const angle=Math.atan2(e.clientY-cy,e.clientX-cx);const id=button.element.id.replace('-btn','');if(lastAngles[id]!==undefined){let d=angle-lastAngles[id];if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;totalRot[id]+=d/(2*Math.PI);if(Math.abs(totalRot[id])>=3&&!dragRotations[id]){dragRotations[id]=true;alert(`✅ ${id} button spun 3 times!`);}}lastAngles[id]=angle;if(Object.values(dragRotations).every(v=>v)&&!egg2Unlocked){egg2Unlocked=true;const egg2=document.getElementById('easterEgg2Btn');egg2.classList.add('unlocked');egg2.style.left='20px';egg2.style.bottom='20px';egg2.style.right='auto';showPage('birthdayclicker');}}});});
+
+    // === Social Media Scroll ===
+    let score=0,gameRunning=false,playerY=500,velocity=0,obstacles=[],gameLoop;
+    function startGame(){score=0;playerY=500;velocity=0;obstacles=[];gameRunning=true;document.getElementById('scoreDisplay').textContent=score;
+      const canvas=document.getElementById('gameCanvas');const ctx=canvas.getContext('2d');if(gameLoop)cancelAnimationFrame(gameLoop);
+      function loop(){if(!gameRunning)return;ctx.clearRect(0,0,canvas.width,canvas.height);velocity+=0.8;playerY+=velocity;if(playerY>500){playerY=500;velocity=0;}
+        ctx.fillStyle='#667eea';ctx.fillRect(50,playerY,40,40);
+        if(Math.random()<0.008)obstacles.push({x:400,width:40,height:40});
+        obstacles.forEach(ob=>ob.x-=4);obstacles=obstacles.filter(ob=>ob.x>-ob.width);
+        ctx.fillStyle='#764ba2';obstacles.forEach(ob=>ctx.fillRect(ob.x,540-ob.height,ob.width,ob.height));
+        obstacles.forEach(ob=>{if(50<ob.x+ob.width&&90>ob.x&&playerY+40>540-ob.height){gameRunning=false;alert("💀 Game Over! Score: "+score);}});
+        score++;document.getElementById('scoreDisplay').textContent=score;if(score===10)document.getElementById('gameHint').textContent="Congrats on reaching a score of 10 in Social Media Scroll. For one more fun game, try spinning the buttons on the homepage!";
+        gameLoop=requestAnimationFrame(loop);}loop();}
+    document.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault(); if(gameRunning && playerY>=500){ velocity=-15; } }});
+
+    // === Cookie Clicker ===
+    let cookies=0;function clickCookie(){cookies++;document.getElementById('cookieCount').textContent=cookies;if(cookies>=30)document.getElementById('winMessage').style.display='block';}
+  </script>
+</body>
+</html>

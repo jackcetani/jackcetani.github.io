@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Portfolio</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #000;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* ==== Layout Styles ==== */
+    .home-page, .content-page {
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+    .home-page {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    h1, h2, h3 { color: #667eea; margin-bottom: 15px; }
+    p { line-height: 1.6; color: #ccc; margin-bottom: 20px; }
+
+    /* ==== Buttons ==== */
+    .buttons-container { position: relative; width: 600px; height: 600px; }
+    .central-button, .draggable-button {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      border-radius: 20px; text-decoration: none; color: white; cursor: pointer; overflow: hidden;
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+    }
+
+    .central-button {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 180px; height: 180px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      transition: all 0.3s ease;
+      z-index: 10;
+    }
+    .central-button:hover { transform: translate(-50%, -50%) scale(1.05); }
+
+    .draggable-button {
+      position: absolute; width: 140px; height: 140px; cursor: grab;
+      background: #222;
+    }
+
+    .button-image {
+      position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background-size: cover; background-position: center;
+      border-radius: 20px; transition: filter 0.3s ease;
+    }
+    .button-content {
+      position: relative; z-index: 2; opacity: 0; transition: opacity 0.3s ease;
+      text-align: center; padding: 10px;
+    }
+    .central-button:hover .button-content, .draggable-button:hover .button-content {
+      opacity: 1;
+    }
+    .draggable-button:hover .button-image, .central-button:hover .button-image {
+      filter: blur(8px);
+    }
+
+    /* ==== PDF Container ==== */
+    .pdf-container {
+      width: 90%; max-width: 900px; height: 80vh;
+      margin: 20px auto; border-radius: 10px; overflow: hidden;
+      border: 1px solid #222; background: #111;
+    }
+
+    img.responsive { max-width: 90%; display: block; margin: 20px auto; border-radius: 8px; }
+
+    /* ==== Navigation ==== */
+    .back-home {
+      position: fixed; top: 20px; left: 20px;
+      background: #667eea; color: white;
+      padding: 10px 16px; border-radius: 8px;
+      text-decoration: none; box-shadow: 0 5px 15px rgba(102,126,234,0.4);
+      z-index: 100;
+    }
+
+    /* ==== Easter Eggs ==== */
+    .code-hint {
+      position: fixed; bottom: 20px; right: 20px;
+      background-color: rgba(102,126,234,0.2);
+      color: #667eea; padding: 10px 15px; border-radius: 8px;
+      font-family: monospace; font-size: 1.1em;
+      border: 1px solid #667eea; z-index: 50;
+    }
+
+    .easter-egg-button {
+      position: fixed;
+      background: linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+      color: white; padding: 12px 20px; border-radius: 8px;
+      text-decoration: none; font-weight: 500;
+      box-shadow: 0 5px 15px rgba(102,126,234,0.4);
+      display: none; z-index: 50;
+    }
+    .easter-egg-button.unlocked {
+      display: block; animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.05);} }
+  </style>
+</head>
+<body>
+
+  <!-- === HOME === -->
+  <div id="home" class="home-page">
+    <div class="intro-text" style="text-align:center; max-width:800px;">
+      <h1>Welcome to Jack's Portfolio</h1>
+      <p>Most portfolios stress professionalism and clarity. This one, however, just tries to be honest. Here, you'll find work that looks at digital media culture through a slightly cracked lens.</p>
+      <p>From a fake social media platform that says more about real ones than we liked to admit to a birthday invitation that's more rhetorically sophisticated than it has any right to be, everything here is designed with a purpose.</p>
+      <p><strong>** Explore thoroughly to 'unlock' all the site has to offer (wink wink) **</strong></p>
+    </div>
+
+    <div class="buttons-container" id="buttonContainer">
+      <a href="#" class="central-button" onclick="showPage('reflection');return false;">
+        <div class="button-image" style="background-image:url('images/monkey_test.jpeg');"></div>
+        <div class="button-content"><h2>Reflective Essay</h2><p style="color: black;">7–8 page essay</p></div>
+      </a>
+
+      <div class="draggable-button" id="project1-btn" data-page="project1">
+        <div class="button-image" style="background-image:url('images/life_invader.png');"></div>
+        <div class="button-content"><h3>Project 1</h3><p style="color: black;">LifeInvader Analysis</p></div>
+      </div>
+
+      <div class="draggable-button" id="project2-btn" data-page="project2">
+        <div class="button-image" style="background-image:url('images/me_bendan.jpg');"></div>
+        <div class="button-content"><h3>Project 2</h3><p style="color: black;">Birthday Invitation</p></div>
+      </div>
+
+      <div class="draggable-button" id="about-btn" data-page="about">
+        <div class="button-image" style="background-image:url('images/me1.jpg');"></div>
+        <div class="button-content"><h3>About Me</h3></div>
+      </div>
+    </div>
+
+    <div class="code-hint" id="codeHintHome">1: ↑</div>
+    <a href="#" class="easter-egg-button" id="easterEgg1Btn" onclick="showPage('socialmediascroll');return false;">🎮 Play Social Media Scroll</a>
+    <a href="#" class="easter-egg-button" id="easterEgg2Btn" onclick="showPage('birthdayclicker');return false;">🍪 Birthday Clicker</a>
+  </div>
+
+  <!-- === PROJECT 1 === -->
+  <div id="project1" class="content-page">
+    <a href="#" class="back-home" onclick="showPage('home');return false;">⬅ Back to Home</a>
+    <div class="page-inner" style="max-width:900px;margin:auto;padding-top:60px;">
+      <h1>Project 1 — LifeInvader Website Analysis</h1>
+      <p>For this project, we were tasked with conducting a rhetorical analysis of a digital artifact. Being someone who loves video games, being online, and questionable humor, I chose <em>LifeInvader</em>, the fake social media platform from <em>Grand Theft Auto V</em> that once had a fully functional website prior to the game's release. The site parodied Facebook, allowing users to "stalk" character and company profiles for in-game rewards. However, beneath its comedic surface, <em>LifeInvader</em> cleverly satirized real-world social media culture. It highlights our obsession with online personas, targeted engagement, and commercialization. Read the essay below for a deeper dive into how this parody mirrors today's digital landscape.</p>
+      <img src="images/life_invader.png" alt="Project 1" class="responsive" />
+      <div class="pdf-container">
+        <iframe src="pdfs/Project 1 Essay.pdf" width="100%" height="100%" style="border:0;"></iframe>
+      </div>
+    </div>
+    <div class="code-hint">2: X</div>
+  </div>
+
+  <!-- === PROJECT 2 === -->
+  <div id="project2" class="content-page">
+    <a href="#" class="back-home" onclick="showPage('home');return false;">⬅ Back to Home</a>
+    <div class="page-inner" style="max-width:900px;margin:auto;padding-top:60px;">
+      <h1>Project 2 — Visual Argument: Birthday Invitation</h1>
+      <p>For this assignment, we were asked to create a visual or sonic digital argment. Around the same time, my roommate Brendan's birthday was coming up. For reasons unknown, he refused to throw a party. If my house threw lame parties, I would understand, but we DONT. That's why I turned this project into a persuasive birthday invitation designed to convinve both our friends and Brendan himself that celebrating was the right call. The final piece blends humor and design to make a compelling case. Check it out below, along with a reflection on the creative process.</p>
+      <p>Spoiler: we did throw the party, and it was awesome...</p>
+      <img src="images/invitation.png" alt="Project 2" class="responsive" />
+      <div class="pdf-container">
+        <iframe src="pdfs/Project 2 Statement and Reflection.pdf" width="100%" height="100%" style="border:0;"></iframe>
+      </div>
+    </div>
+    <div class="code-hint">3: A</div>
+  </div>
+
+  <!-- === REFLECTION === -->
+  <div id="reflection" class="content-page">
+    <a href="#" class="back-home" onclick="showPage('home');return false;">⬅ Back to Home</a>
+    <div class="page-inner" style="max-width:900px;margin:auto;padding-top:60px;">
+      <h1>Reflective Essay: NOT IMPLEMENTED YET</h1>
+      <p>This is just a placeholder, will be implemented for final submission</p>
+      <img src="images/monkey_test.jpeg" alt="Reflective Essay" class="responsive" />
+      <div class="pdf-container">
+        <iframe src="pdfs/Project 3 Essay.pdf" width="100%" height="100%" style="border:0;"></iframe>
+      </div>
+    </div>
+    <div class="code-hint">4: B</div>
+  </div>
+
+  <!-- === ABOUT === -->
+  <div id="about" class="content-page">
+    <a href="#" class="back-home" onclick="showPage('home');return false;">⬅ Back to Home</a>
+    <div class="page-inner" style="max-width:900px;margin:auto;padding-top:60px;">
+      <h1>About Me</h1>
+      <img src="images/deer2.jpeg" alt="About Me" class="responsive" />
+      <p>I'm someone who spends a little bit too much time online and decided to make that YOUR problem by analyzing it academically, thanks for coming. My work explores the intersection of humor and critique in digital spaces. In a way, I like things that seem like they're funny until you realize they kind of aren't. If media doesn't make you think AND feel something, then what's the point really? When I'm not writing about fake social media platforms or designing birthday invitations with suspicious amounts of thought behind them, I'm playing video games, working hard to graduate as a CS major, and going outside occasionally (like I said, very online).</p>
+      <p>iThis portfolio represents my attempt to prove that digital media can be both entertaining and intellectually valuable, and that sometimes the most important messages come wrapped in satire.</p>
+    </div>
+    <div class="code-hint">5: ></div>
+  </div>
+
+  <!-- === SOCIAL MEDIA SCROLL GAME === -->
+  <div id="socialmediascroll" class="content-page">
+    <a href="#" class="back-home" onclick="showPage('home');return false;">⬅ Back to Home</a>
+    <div style="text-align:center;margin-top:80px;">
+      <h1>🎮 Social Media Scroll</h1>
+      <canvas id="gameCanvas" width="400" height="600" style="border:2px solid #667eea;border-radius:10px;background:#000;margin:20px auto;display:block;"></canvas>
+      <p>Score: <span id="scoreDisplay" style="color:#667eea;font-weight:bold;">0</span></p>
+      <p style="color:#888;">Press SPACE to jump | Avoid obstacles!</p>
+      <button onclick="startGame()" style="margin-top:20px;padding:12px 30px;background:#667eea;color:white;border:none;border-radius:8px;">Start Game</button>
+      <p id="gameHint" style="color:#667eea;margin-top:20px;font-style:italic;"></p>
+    </div>
+  </div>
+
+  <!-- === COOKIE CLICKER === -->
+  <div id="birthdayclicker" class="content-page">
+    <a href="#" class="back-home" onclick="showPage('home');return false;">⬅ Back to Home</a>
+    <div style="max-width:500px;margin:100px auto;text-align:center;background:#111;padding:40px;border-radius:15px;">
+      <h2 style="color:#667eea;">Convince Brendan to Celebrate!</h2>
+      <p>Convince Brendan to throw a party for your final reward!</p>
+      <div style="font-size:8em;margin:30px 0;cursor:pointer;" onclick="clickCookie()" id="cookieButton">🍪</div>
+      <p style="font-size:2em;color:#667eea;"><span id="cookieCount">0</span> cookies</p>
+      <div id="winMessage" style="display:none;margin-top:30px;padding:20px;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);border-radius:10px;">
+        <h2 style="color:white;">🎉 YOU WIN! 🎉</h2>
+        <p>You've found everything on the website!</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* === Rotating Buttons === */
+    class Button {
+      constructor(el, i, total) {
+        this.element = el; this.index = i; this.total = total;
+        this.angle = (i / total) * 2 * Math.PI;
+        this.targetAngle = this.angle;
+        this.radius = 250; this.isDragging = false; this.hasMoved = false;
+      }
+      getPosition() {
+        return { x: Math.cos(this.angle) * this.radius, y: Math.sin(this.angle) * this.radius };
+      }
+      update() {
+        if (!this.isDragging) {
+          const diff = this.targetAngle - this.angle;
+          this.angle += 0.1 * diff;
+        }
+        const pos = this.getPosition();
+        const bounds = { width: 600, height: 600 };
+        this.element.style.left = `${pos.x + bounds.width / 2 - 70}px`;
+        this.element.style.top = `${pos.y + bounds.height / 2 - 70}px`;
+      }
+    }
+
+    const container = document.getElementById('buttonContainer');
+    const buttons = [];
+    const draggable = document.querySelectorAll('.draggable-button');
+    draggable.forEach((el, i) => {
+      const b = new Button(el, i, draggable.length);
+      buttons.push(b);
+      el.addEventListener('mousedown', e => { b.isDragging = true; b.hasMoved = false; });
+      el.addEventListener('click', e => { if (!b.hasMoved) showPage(el.dataset.page); });
+    });
+
+    /* --- rotation tracking for spin-easter-egg --- */
+    const lastAngles = {}; // map id -> last angle while dragging
+    const totalRot = { project1: 0, project2: 0, about: 0 }; // rotations in turns (full circles)
+    const dragRotations = { project1: false, project2: false, about: false };
+    let egg2Unlocked = false;
+
+    document.addEventListener('mousemove', e => {
+      buttons.forEach(b => {
+        if (b.isDragging) {
+          const rect = container.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          const mx = e.clientX - cx;
+          const my = e.clientY - cy;
+          const angle = Math.atan2(my, mx);
+          // update rotation totals for spin-easter-egg
+          const idKey = b.element.id.replace('-btn', ''); // 'project1' / 'project2' / 'about'
+          if (lastAngles[idKey] !== undefined) {
+            let d = angle - lastAngles[idKey];
+            // normalize delta to [-PI, PI]
+            if (d > Math.PI) d -= 2 * Math.PI;
+            if (d < -Math.PI) d += 2 * Math.PI;
+            totalRot[idKey] += d / (2 * Math.PI); // add fraction of full rotation
+            // check if reached 3 full rotations
+            if (!dragRotations[idKey] && Math.abs(totalRot[idKey]) >= 3) {
+              dragRotations[idKey] = true;
+              // quick visual feedback
+              alert(`✅ ${idKey} button spun 3 times!`);
+            }
+          }
+          lastAngles[idKey] = angle;
+          // keep rotating the button visually
+          b.angle = angle;
+          // If all three spun, unlock egg2
+          if (!egg2Unlocked && Object.values(dragRotations).every(v => v === true)) {
+            egg2Unlocked = true;
+            const egg2 = document.getElementById('easterEgg2Btn');
+            egg2.classList.add('unlocked');
+            // position bottom-left
+            egg2.style.left = '20px';
+            egg2.style.bottom = '20px';
+            egg2.style.right = 'auto';
+            // take the user to the clicker
+            showPage('birthdayclicker');
+          }
+        }
+      });
+    });
+
+    document.addEventListener('mouseup', () => {
+      // stop dragging; keep lastAngles so user can continue spinning again if needed
+      buttons.forEach(b => b.isDragging = false);
+    });
+
+    let time = 0;
+    function animate() {
+      time += 0.003;
+      buttons.forEach((b, i) => { if (!b.isDragging) b.targetAngle = time + (i / buttons.length) * 2 * Math.PI; b.update(); });
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    /* === Page Navigation === */
+    function showPage(id) {
+      document.querySelectorAll('.home-page,.content-page').forEach(p => p.style.display = 'none');
+      if (id === 'home') { document.getElementById('home').style.display = 'flex'; return; }
+      const page = document.getElementById(id);
+      if (page) page.style.display = 'block';
+    }
+
+    /* === Easter Egg Hints (cheat code) === */
+    const secretSequence = ['ArrowUp', 'x', 'a', 'b', 'ArrowRight'];
+    let currentIndex = 0, egg1Unlocked = false;
+    document.addEventListener('keydown', e => {
+      // perform case-insensitive match for letter keys
+      const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+      const seqKey = secretSequence[currentIndex].length === 1 ? secretSequence[currentIndex].toLowerCase() : secretSequence[currentIndex];
+      if (key === seqKey) {
+        currentIndex++;
+        if (currentIndex === secretSequence.length && !egg1Unlocked) {
+          egg1Unlocked = true;
+          currentIndex = 0;
+          // remove hints from all pages
+          document.querySelectorAll('.code-hint').forEach(el => el.remove());
+          // reveal and position social media scroll button bottom-right
+          const egg1 = document.getElementById('easterEgg1Btn');
+          egg1.classList.add('unlocked');
+          egg1.style.right = '20px';
+          egg1.style.bottom = '20px';
+          egg1.style.left = 'auto';
+          // go to the game page
+          showPage('socialmediascroll');
+        }
+      } else {
+        // wrong key -> reset progress
+        currentIndex = 0;
+      }
+    });
+
+    /* === Social Media Scroll Game === */
+    let score = 0, playerY = 500, velocity = 0, obstacles = [], gameRunning = false, gameLoop;
+    function startGame() {
+      score = 0; playerY = 500; velocity = 0; obstacles = []; gameRunning = true;
+      const canvas = document.getElementById('gameCanvas');
+      const ctx = canvas.getContext('2d');
+      if (gameLoop) cancelAnimationFrame(gameLoop);
+
+      function loop() {
+        if (!gameRunning) return;
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        velocity += 0.8; playerY += velocity;
+        if (playerY > 500) { playerY = 500; velocity = 0; }
+        ctx.fillStyle = '#667eea';
+        ctx.fillRect(50, playerY, 40, 40);
+
+        // obstacle generation with guaranteed gap: ensure last obstacle is at least 180px away
+        if (obstacles.length === 0 || obstacles[obstacles.length - 1].x < 200) {
+          if (Math.random() < 0.015) {
+            obstacles.push({ x: 400, width: 40, height: 40 });
+          }
+        }
+        obstacles.forEach(ob => ob.x -= 4);
+        obstacles = obstacles.filter(ob => ob.x > -ob.width);
+
+        ctx.fillStyle = '#764ba2';
+        obstacles.forEach(ob => ctx.fillRect(ob.x, 540 - ob.height, ob.width, ob.height));
+
+        // collisions
+        obstacles.forEach(ob => {
+          if (50 < ob.x + ob.width && 90 > ob.x && playerY + 40 > 540 - ob.height) {
+            gameRunning = false;
+            alert("💀 Game Over! Score: " + score);
+          }
+        });
+
+        score++;
+        document.getElementById('scoreDisplay').textContent = score;
+        if (score === 10)
+          document.getElementById('gameHint').textContent = "Nice! For one more surprise, try spinning the homepage buttons...";
+        gameLoop = requestAnimationFrame(loop);
+      }
+      loop();
+    }
+    document.addEventListener('keydown', e => {
+      if (e.code === 'Space') { e.preventDefault(); if (gameRunning && playerY >= 500) velocity = -15; }
+    });
+
+    /* === Cookie Clicker === */
+    let cookies = 0;
+    function clickCookie() {
+      cookies++;
+      document.getElementById('cookieCount').textContent = cookies;
+      if (cookies >= 30)
+        document.getElementById('winMessage').style.display = 'block';
+    }
+
+    // Ensure the initial page is the home page
+    showPage('home');
+  </script>
+</body>
+</html>
