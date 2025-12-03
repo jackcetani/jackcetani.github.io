@@ -67,11 +67,52 @@
       filter: blur(8px);
     }
 
+    /* ==== Trophy Display ==== */
+    .trophy-display {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      width: 80px;
+      height: 80px;
+      z-index: 100;
+      display: none;
+      animation: trophy-bounce 2s ease-in-out infinite;
+    }
+    .trophy-display.visible {
+      display: block;
+    }
+    .trophy-display img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5));
+    }
+    @keyframes trophy-bounce {
+      0%, 100% { transform: translateY(0px) rotate(-3deg); }
+      50% { transform: translateY(-10px) rotate(3deg); }
+    }
+
     /* ==== PDF Container ==== */
     .pdf-container {
       width: 90%; max-width: 900px; height: 80vh;
       margin: 20px auto; border-radius: 10px; overflow: hidden;
-      border: 1px solid #222; background: #111;
+      border: 1px solid #667eea; background: #0a0a0a;
+    }
+
+    .pdf-link {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 0.95em;
+    }
+
+    .pdf-link a {
+      color: #667eea;
+      text-decoration: underline;
+      transition: color 0.3s ease;
+    }
+
+    .pdf-link a:hover {
+      color: #764ba2;
     }
 
     img.responsive { max-width: 90%; display: block; margin: 20px auto; border-radius: 8px; }
@@ -112,16 +153,21 @@
 
   <!-- === HOME === -->
   <div id="home" class="home-page">
+    <!-- PLACEHOLDER: Trophy image - replace 'images/monkey_test.jpeg' with your trophy image path -->
+    <div class="trophy-display" id="trophyDisplay">
+      <img src="images/trophy.png" alt="Achievement Trophy" />
+    </div>
+
     <div class="intro-text" style="text-align:center; max-width:800px;">
-      <h1>Welcome to Jack's Portfolio</h1>
-      <p>Most portfolios stress professionalism and clarity. This one, however, just tries to be honest. Here, you'll find work that looks at digital media culture through a slightly cracked lens.</p>
-      <p>From a fake social media platform that says more about real ones than we liked to admit to a birthday invitation that's more rhetorically sophisticated than it has any right to be, everything here is designed with a purpose.</p>
-      <p><strong>** Explore thoroughly to 'unlock' all the site has to offer (wink wink) **</strong></p>
+        <h1>Welcome to Jack's Portfolio</h1>
+        <p>Most portfolios stress professionalism and clarity. This one, however, just tries to be honest. Here, you'll find work that looks at digital media culture through a slightly cracked lens.</p>
+        <p>From a fake social media platform that says more about real ones than we liked to admit to a birthday invitation that's more rhetorically sophisticated than it has any right to be, everything here is designed with a purpose.</p>
+        <p><strong>** Explore thoroughly to 'unlock' all the site has to offer (wink wink) **</strong></p>
     </div>
 
     <div class="buttons-container" id="buttonContainer">
       <a href="#" class="central-button" onclick="showPage('reflection');return false;">
-        <div class="button-image" style="background-image:url('images/monkey_test.jpeg');"></div>
+        <div class="button-image" style="background-image:url('images/reflect.jpg');"></div>
         <div class="button-content"><h2>Reflective Essay</h2><p style="color: black;">7–8 page essay</p></div>
       </a>
 
@@ -148,7 +194,7 @@
 
   <!-- === PROJECT 1 === -->
   <div id="project1" class="content-page">
-    <a href="#" class="back-home" onclick="showPage('home');return false;">⬅ Back to Home</a>
+    <a href="#" class="back-home" onclick="showPage('home');return false;">← Back to Home</a>
     <div class="page-inner" style="max-width:900px;margin:auto;padding-top:60px;">
       <h1>Project 1 — LifeInvader Website Analysis</h1>
       <p>For this project, we were tasked with conducting a rhetorical analysis of a digital artifact. Being someone who loves video games, being online, and questionable humor, I chose <em>LifeInvader</em>, the fake social media platform from <em>Grand Theft Auto V</em> that once had a fully functional website prior to the game's release. The site parodied Facebook, allowing users to "stalk" character and company profiles for in-game rewards. However, beneath its comedic surface, <em>LifeInvader</em> cleverly satirized real-world social media culture. It highlights our obsession with online personas, targeted engagement, and commercialization. Read the essay below for a deeper dive into how this parody mirrors today's digital landscape.</p>
@@ -156,13 +202,16 @@
       <div class="pdf-container">
         <iframe src="pdfs/Project 1 Essay.pdf" width="100%" height="100%" style="border:0;"></iframe>
       </div>
+      <p class="pdf-link">
+        <a href="pdfs/Project 1 Essay.pdf" target="_blank">Open PDF in new tab for fullscreen view →</a>
+      </p>
     </div>
     <div class="code-hint">2: X</div>
   </div>
 
   <!-- === PROJECT 2 === -->
   <div id="project2" class="content-page">
-    <a href="#" class="back-home" onclick="showPage('home');return false;">⬅ Back to Home</a>
+    <a href="#" class="back-home" onclick="showPage('home');return false;">← Back to Home</a>
     <div class="page-inner" style="max-width:900px;margin:auto;padding-top:60px;">
       <h1>Project 2 — Visual Argument: Birthday Invitation</h1>
       <p>For this assignment, we were asked to create a visual or sonic digital argment. Around the same time, my roommate Brendan's birthday was coming up. For reasons unknown, he refused to throw a party. If my house threw lame parties, I would understand, but we DONT. That's why I turned this project into a persuasive birthday invitation designed to convinve both our friends and Brendan himself that celebrating was the right call. The final piece blends humor and design to make a compelling case. Check it out below, along with a reflection on the creative process.</p>
@@ -171,39 +220,46 @@
       <div class="pdf-container">
         <iframe src="pdfs/Project 2 Statement and Reflection.pdf" width="100%" height="100%" style="border:0;"></iframe>
       </div>
+      <p class="pdf-link">
+        <a href="pdfs/Project 2 Statement and Reflection.pdf" target="_blank">Open PDF in new tab for fullscreen view →</a>
+      </p>
     </div>
     <div class="code-hint">3: A</div>
   </div>
 
   <!-- === REFLECTION === -->
   <div id="reflection" class="content-page">
-    <a href="#" class="back-home" onclick="showPage('home');return false;">⬅ Back to Home</a>
+    <a href="#" class="back-home" onclick="showPage('home');return false;">← Back to Home</a>
     <div class="page-inner" style="max-width:900px;margin:auto;padding-top:60px;">
-      <h1>Reflective Essay: NOT IMPLEMENTED YET</h1>
-      <p>This is just a placeholder, will be implemented for final submission</p>
-      <img src="images/monkey_test.jpeg" alt="Reflective Essay" class="responsive" />
+      <h1>Project 3 - Reflective Essay</h1>
+      <p>For this final project, I reflect on eveything I learned across the semester by tracing how my understanding of digital rhetoric evolved from simply analyzing, to creation, and finally to full-scale interactive design with the creation of this portfolio. More than a summary, it's an argument about what digital compositon can be.</p>
+      <p>Read below to see how these projects shaped my approach to making this portfolio, and digital media as a whole.</p>
+      <img src="images/reflect.jpg" alt="Reflective Essay" class="responsive" />
       <div class="pdf-container">
-        <iframe src="pdfs/Project 3 Essay.pdf" width="100%" height="100%" style="border:0;"></iframe>
+        <iframe src="pdfs/Digital Media Project 3 - Reflective Essay.pdf" width="100%" height="100%" style="border:0;"></iframe>
       </div>
+      <p class="pdf-link">
+        <a href="pdfs/Digital Media Project 3 - Reflective Essay.pdf" target="_blank">Open PDF in new tab for fullscreen view →</a>
+      </p>
     </div>
     <div class="code-hint">4: B</div>
   </div>
 
   <!-- === ABOUT === -->
   <div id="about" class="content-page">
-    <a href="#" class="back-home" onclick="showPage('home');return false;">⬅ Back to Home</a>
+    <a href="#" class="back-home" onclick="showPage('home');return false;">← Back to Home</a>
     <div class="page-inner" style="max-width:900px;margin:auto;padding-top:60px;">
       <h1>About Me</h1>
       <img src="images/deer2.jpeg" alt="About Me" class="responsive" />
       <p>I'm someone who spends a little bit too much time online and decided to make that YOUR problem by analyzing it academically, thanks for coming. My work explores the intersection of humor and critique in digital spaces. In a way, I like things that seem like they're funny until you realize they kind of aren't. If media doesn't make you think AND feel something, then what's the point really? When I'm not writing about fake social media platforms or designing birthday invitations with suspicious amounts of thought behind them, I'm playing video games, working hard to graduate as a CS major, and going outside occasionally (like I said, very online).</p>
-      <p>iThis portfolio represents my attempt to prove that digital media can be both entertaining and intellectually valuable, and that sometimes the most important messages come wrapped in satire.</p>
+      <p>This portfolio represents my attempt to prove that digital media can be both entertaining and intellectually valuable, and that sometimes the most important messages come wrapped in satire.</p>
     </div>
     <div class="code-hint">5: ></div>
   </div>
 
   <!-- === SOCIAL MEDIA SCROLL GAME === -->
   <div id="socialmediascroll" class="content-page">
-    <a href="#" class="back-home" onclick="showPage('home');return false;">⬅ Back to Home</a>
+    <a href="#" class="back-home" onclick="showPage('home');return false;">← Back to Home</a>
     <div style="text-align:center;margin-top:80px;">
       <h1>🎮 Social Media Scroll</h1>
       <canvas id="gameCanvas" width="400" height="600" style="border:2px solid #667eea;border-radius:10px;background:#000;margin:20px auto;display:block;"></canvas>
@@ -216,7 +272,7 @@
 
   <!-- === COOKIE CLICKER === -->
   <div id="birthdayclicker" class="content-page">
-    <a href="#" class="back-home" onclick="showPage('home');return false;">⬅ Back to Home</a>
+    <a href="#" class="back-home" onclick="showPage('home');return false;">← Back to Home</a>
     <div style="max-width:500px;margin:100px auto;text-align:center;background:#111;padding:40px;border-radius:15px;">
       <h2 style="color:#667eea;">Convince Brendan to Celebrate!</h2>
       <p>Convince Brendan to throw a party for your final reward!</p>
@@ -264,8 +320,8 @@
     });
 
     /* --- rotation tracking for spin-easter-egg --- */
-    const lastAngles = {}; // map id -> last angle while dragging
-    const totalRot = { project1: 0, project2: 0, about: 0 }; // rotations in turns (full circles)
+    const lastAngles = {}; 
+    const totalRot = { project1: 0, project2: 0, about: 0 };
     const dragRotations = { project1: false, project2: false, about: false };
     let egg2Unlocked = false;
 
@@ -278,34 +334,27 @@
           const mx = e.clientX - cx;
           const my = e.clientY - cy;
           const angle = Math.atan2(my, mx);
-          // update rotation totals for spin-easter-egg
-          const idKey = b.element.id.replace('-btn', ''); // 'project1' / 'project2' / 'about'
+          const idKey = b.element.id.replace('-btn', '');
           if (lastAngles[idKey] !== undefined) {
             let d = angle - lastAngles[idKey];
-            // normalize delta to [-PI, PI]
             if (d > Math.PI) d -= 2 * Math.PI;
             if (d < -Math.PI) d += 2 * Math.PI;
-            totalRot[idKey] += d / (2 * Math.PI); // add fraction of full rotation
-            // check if reached 3 full rotations
+            totalRot[idKey] += d / (2 * Math.PI);
             if (!dragRotations[idKey] && Math.abs(totalRot[idKey]) >= 3) {
               dragRotations[idKey] = true;
-              // quick visual feedback
               alert(`✅ ${idKey} button spun 3 times!`);
             }
           }
           lastAngles[idKey] = angle;
-          // keep rotating the button visually
           b.angle = angle;
-          // If all three spun, unlock egg2
           if (!egg2Unlocked && Object.values(dragRotations).every(v => v === true)) {
             egg2Unlocked = true;
             const egg2 = document.getElementById('easterEgg2Btn');
             egg2.classList.add('unlocked');
-            // position bottom-left
             egg2.style.left = '20px';
             egg2.style.bottom = '20px';
             egg2.style.right = 'auto';
-            // take the user to the clicker
+            checkTrophyUnlock();
             showPage('birthdayclicker');
           }
         }
@@ -313,7 +362,6 @@
     });
 
     document.addEventListener('mouseup', () => {
-      // stop dragging; keep lastAngles so user can continue spinning again if needed
       buttons.forEach(b => b.isDragging = false);
     });
 
@@ -337,7 +385,6 @@
     const secretSequence = ['ArrowUp', 'x', 'a', 'b', 'ArrowRight'];
     let currentIndex = 0, egg1Unlocked = false;
     document.addEventListener('keydown', e => {
-      // perform case-insensitive match for letter keys
       const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
       const seqKey = secretSequence[currentIndex].length === 1 ? secretSequence[currentIndex].toLowerCase() : secretSequence[currentIndex];
       if (key === seqKey) {
@@ -345,25 +392,43 @@
         if (currentIndex === secretSequence.length && !egg1Unlocked) {
           egg1Unlocked = true;
           currentIndex = 0;
-          // remove hints from all pages
           document.querySelectorAll('.code-hint').forEach(el => el.remove());
-          // reveal and position social media scroll button bottom-right
           const egg1 = document.getElementById('easterEgg1Btn');
           egg1.classList.add('unlocked');
           egg1.style.right = '20px';
           egg1.style.bottom = '20px';
           egg1.style.left = 'auto';
-          // go to the game page
+          checkTrophyUnlock();
           showPage('socialmediascroll');
         }
       } else {
-        // wrong key -> reset progress
         currentIndex = 0;
       }
     });
 
+    /* === Trophy Unlock Check === */
+    function checkTrophyUnlock() {
+      if (egg1Unlocked && egg2Unlocked) {
+        document.getElementById('trophyDisplay').classList.add('visible');
+      }
+    }
+
     /* === Social Media Scroll Game === */
     let score = 0, playerY = 500, velocity = 0, obstacles = [], gameRunning = false, gameLoop;
+    
+    const playerImage = new Image();
+    playerImage.src = 'images/shield.png';
+    
+    const enemyImages = [
+      'images/scam.jpg', 
+      'images/fraud.png', 
+      'images/spam.jpg'  
+    ].map(src => {
+      const img = new Image();
+      img.src = src;
+      return img;
+    });
+
     function startGame() {
       score = 0; playerY = 500; velocity = 0; obstacles = []; gameRunning = true;
       const canvas = document.getElementById('gameCanvas');
@@ -375,22 +440,39 @@
         ctx.clearRect(0,0,canvas.width,canvas.height);
         velocity += 0.8; playerY += velocity;
         if (playerY > 500) { playerY = 500; velocity = 0; }
-        ctx.fillStyle = '#667eea';
-        ctx.fillRect(50, playerY, 40, 40);
+        
+        // Draw player with image or fallback rectangle
+        if (playerImage.complete) {
+          ctx.drawImage(playerImage, 50, playerY, 40, 40);
+        } else {
+          ctx.fillStyle = '#667eea';
+          ctx.fillRect(50, playerY, 40, 40);
+        }
 
-        // obstacle generation with guaranteed gap: ensure last obstacle is at least 180px away
         if (obstacles.length === 0 || obstacles[obstacles.length - 1].x < 200) {
           if (Math.random() < 0.015) {
-            obstacles.push({ x: 400, width: 40, height: 40 });
+            obstacles.push({ 
+              x: 400, 
+              width: 40, 
+              height: 40,
+              imageIndex: Math.floor(Math.random() * enemyImages.length)
+            });
           }
         }
         obstacles.forEach(ob => ob.x -= 4);
         obstacles = obstacles.filter(ob => ob.x > -ob.width);
 
-        ctx.fillStyle = '#764ba2';
-        obstacles.forEach(ob => ctx.fillRect(ob.x, 540 - ob.height, ob.width, ob.height));
+        // Draw enemies with images or fallback rectangles
+        obstacles.forEach(ob => {
+          const enemyImg = enemyImages[ob.imageIndex];
+          if (enemyImg.complete) {
+            ctx.drawImage(enemyImg, ob.x, 540 - ob.height, ob.width, ob.height);
+          } else {
+            ctx.fillStyle = '#764ba2';
+            ctx.fillRect(ob.x, 540 - ob.height, ob.width, ob.height);
+          }
+        });
 
-        // collisions
         obstacles.forEach(ob => {
           if (50 < ob.x + ob.width && 90 > ob.x && playerY + 40 > 540 - ob.height) {
             gameRunning = false;
@@ -415,11 +497,12 @@
     function clickCookie() {
       cookies++;
       document.getElementById('cookieCount').textContent = cookies;
-      if (cookies >= 30)
+      if (cookies >= 30) {
         document.getElementById('winMessage').style.display = 'block';
+        checkTrophyUnlock();
+      }
     }
 
-    // Ensure the initial page is the home page
     showPage('home');
   </script>
 </body>
